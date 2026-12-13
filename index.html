@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BDAY-OS 32.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181c">
+<style>
+:root{--bg:#eceff1;--card:#fff;--ink:#14181c;--mute:#5b6670;--line:#cfd6db;--bug:#d6322b;--ok:#1a8a52;--acc:#2447e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#101316;--card:#1a1f24;--ink:#e8ecef;--mute:#92a0ab;--line:#2d353c;--bug:#ff6b63;--ok:#4cd48c;--acc:#7f98ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+code,.m,h1,h2,.id,.st,.ph,.term,#log{font-family:ui-monospace,"SF Mono",Consolas,"Courier New",monospace}
+header{display:flex;align-items:center;gap:12px}
+#cat{width:56px;height:56px;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+#cat.w{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+h1{font-size:20px;line-height:1.2;margin:0}
+.xp{font-size:13px;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .6s}
+.sub{font-size:14px;color:var(--mute);margin:0 0 16px}
+.t{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bug);border-radius:6px;margin-bottom:12px}
+.t.done{border-left-color:var(--ok)}.t.lock{opacity:.55}
+.th{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.id{font-size:12px;color:var(--mute)}
+.tt{font-weight:600}
+.st{font-size:12px;font-weight:700;color:var(--bug);border:2px solid var(--bug);padding:2px 6px;border-radius:4px;align-self:flex-start;white-space:nowrap}
+.done .st{color:var(--ok);border-color:var(--ok);transform:rotate(-6deg)}
+.tb{padding:0 14px 14px;display:none}.t.open .tb{display:block}
+.tb p{margin:0 0 10px}
+.sym{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.radio{font-size:14px;background:var(--bg);border-radius:6px;padding:8px 10px;margin-bottom:12px}
+.ph{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:4px}
+.sd{font-size:14px;color:var(--ok);margin:0 0 8px}.sl{font-size:14px;color:var(--mute);margin:0 0 8px}
+.sc{border:1px solid var(--line);border-radius:6px;padding:10px;margin:0 0 10px}.sc p{margin:0 0 8px}
+.in{display:flex;gap:8px}
+input,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input{flex:1;min-width:0}textarea{width:100%;margin-bottom:8px;resize:vertical}
+button.b{font:600 15px system-ui,sans-serif;padding:10px 14px;border:0;border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.big{font:700 20px ui-monospace,Consolas,monospace;align-self:center}
+.msg{font-size:14px;margin-top:8px;min-height:1.2em;color:var(--bug)}
+.term{background:#0d1114;color:#8df0b4;padding:10px;border-radius:6px;font-size:14px;margin-bottom:8px}
+.loot{border:2px dashed var(--ok);border-radius:6px;padding:12px;margin-top:10px;animation:pop .5s}
+.loot b{display:block;margin-bottom:4px}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.fin{border:2px solid var(--ok);border-radius:6px;padding:14px}
+.qr{background:#fff;padding:12px;border-radius:8px;text-align:center;color:#14181c;margin:10px 0}
+.qr img{max-width:100%;max-height:60vh}
+.rel{width:100%;padding:14px!important;font-size:17px!important}
+h2{font-size:14px;margin:20px 0 8px}
+.ach{display:flex;flex-wrap:wrap;gap:6px}
+.ach span{font-size:13px;border:1px solid var(--ok);color:var(--ok);padding:2px 8px;border-radius:12px}
+#log{font-size:13px;line-height:1.6;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+.bl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;min-height:46px;padding:6px;border:1px dashed var(--line);border-radius:6px}.bl.pool{border:0;padding:0}
+.tile,.opt{font:inherit;padding:9px 12px;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.tile.on{border-color:var(--acc)}
+.opt{display:block;width:100%;text-align:left;margin-bottom:6px}
+.bub{position:absolute;bottom:-50px;border:2px solid #6cc4ff;border-radius:50%;background:rgba(108,196,255,.2);animation:rise 3s ease-in forwards}
+@keyframes rise{to{transform:translate(var(--dx),-115vh);opacity:.2}}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px}
+#ov[hidden]{display:none}#ov img{max-width:100%;max-height:calc(100% - 64px);background:#fff;border-radius:8px;object-fit:contain}
+.mp img,.qr img{cursor:zoom-in;display:block;margin:0 auto}.mp{margin:10px 0 6px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.mp img{width:100%}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0;margin-top:16px}
+#toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,400px);background:var(--card);color:var(--ink);padding:20px 22px;border:3px solid var(--acc);border-radius:8px;font-size:16px;line-height:1.5;text-align:center;z-index:80;display:none;cursor:pointer;box-shadow:7px 7px 0 var(--acc);animation:tpop .35s cubic-bezier(.2,1.4,.4,1)}
+#toast b{display:table;margin:0 auto 10px;font:700 13px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--acc);border:2px solid var(--acc);padding:2px 8px;border-radius:4px;transform:rotate(-2deg)}
+@keyframes tpop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg id="cat" viewBox="0 0 64 64" role="button" aria-label="Ася"></svg>
+<div><h1 id="logo">BDAY-OS 32.0</h1><div class="xp" id="xp"></div></div>
+</header>
+<div class="bar"><i id="pb"></i></div>
+<p class="sub">Версия 32.0 нестабильна. Закрой 4 тикета, чтобы выкатить релиз 33.0. На связи Курочка-1, дежурный администратор.</p>
+<div id="list"></div>
+<h2>Достижения</h2><div class="ach" id="ach"></div>
+<h2>git log</h2><div id="log"></div>
+<button class="link" id="reset">Сбросить прогресс</button><br><button class="link" id="dbg">[отладка] Пройти все шаги до релиза</button>
+</main>
+<div id="bub" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden"></div>
+<div id="ov" hidden><img id="ovi" alt=""><button class="b" id="ovx">Закрыть</button></div>
+<div id="toast" role="status"></div>
+<canvas id="fw" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:50"></canvas>
+<script>
+// ===== НАСТРОЙКИ: места, ответы, тексты =====
+var PICKUP="pickup.png"; // картинка штрих-кода или QR с ПВЗ, положите рядом с index.html
+var T=[
+{id:"P0-101",t:"Холодный старт ядра",sym:"temp_core падает по ночам. feet.service нестабилен при подъёме с кровати.",msg:"Курочка-1: «Мейнтейнер, дом остывает, пол холодный. Приступай, я на связи.»",ach:"Hot Reload",steps:[
+ {ph:"Воспроизвести",k:"chk",t:"Встань босиком на пол и убедись, что баг воспроизводится: холодно.",b:"Воспроизведён"},
+ {ph:"Найти причину",k:"chk",t:"Причина найдена: reactor.service не запущен. Растопи печь.",b:"Печь горит"},
+ {ph:"Подготовка",k:"chk",t:"Пока ядро греется, сделай зарядку минимум 3 минуты: разогрей мышцы перед нагрузкой.",b:"Зарядка сделана"},
+ {ph:"Исправить",k:"cnt",t:"Нагрузка на кластер: подтянись 10 раз. Жми +1 после каждого повтора.",n:10},
+ {ph:"Тест",k:"mc",t:"Регрессионный тест: сколько лет тебе исполняется сегодня?",opts:["23","33","43"],ok:1}],
+ loot:"Артефакт ждёт в коробке Аси. Ася в курсе, но не отдаст добровольно."},
+{id:"P0-102",t:"Нулевой остаток ресурсов",sym:"food.stock = 0, woodshed.stock = 0. Система живёт на аварийных остатках, организм и ядро скоро остынут.",msg:"Курочка-1: «Склад пуст по всем позициям: и еда, и дрова. Сначала заправь себя, потом пополняй склад.»",ach:"Full Stack",steps:[
+ {ph:"Воспроизвести",k:"chk",t:"Загляни в холодильник и оцени остаток еды.",b:"Остаток проверен"},
+ {ph:"Найти причину",k:"pick",t:"Составь план заправки организма: что будет на завтрак?",opts:["Яичница","Бутерброды","Каша","Блины"]},
+ {ph:"Исправить",k:"chk",t:"Скушай завтрак полностью, без отладки на ходу.",b:"Завтрак съеден"},
+ {ph:"Воспроизвести",k:"chk",t:"Зайди в дровницу и оцени остаток топлива.",b:"Остаток проверен"},
+ {ph:"Исправить",k:"chk",t:"Принеси охапку дров в дом.",b:"Дрова в доме"},
+ {ph:"Исправить",k:"chk",t:"Наколи ещё минимум 5 поленьев про запас.",b:"Поленья наколоты"},
+ {ph:"Нагрузочный тест",k:"cnt",t:"Проверка выносливости после рубки: 10 отжиманий. Жми +1 после каждого.",n:10},
+ {ph:"Тест",k:"mc",t:"Закоммить результат: какая команда git сохраняет изменения?",opts:["git commit","git clone","git rm -rf"],ok:0}],
+ loot:"Артефакт лежит рядом с погребом, в баках."},
+{id:"P1-103",t:"Утечка смысла в документации",sym:"В английской документации массово ошибки, а в книге найден зашифрованный патч.",msg:"Курочка-1: «Документация сломана, система не понимает команды. Нужен тот, кто умеет читать и чинить.»",ach:"Debug Master",steps:[
+ {ph:"Воспроизвести",k:"chk",t:"Найди на столе в комнате книгу по английской грамматике и открой её.",b:"Книга открыта"},
+ {ph:"Найти причину",k:"bld",t:"Собери предложение из блоков: «Сегодня его день рождения.»",tok:["Today","is","his","birthday"],extra:["are","he"]},
+ {ph:"Найти причину",k:"mc",t:"Выбери правильный вариант: «She ___ him a gift every year.»",opts:["give","gives","giving"],ok:1},
+ {ph:"Найти причину",k:"bld",t:"Собери предложение: «Моя жена не забывает мой день рождения.»",tok:["My","wife","doesn't","forget","my","birthday"],extra:["don't","forgets"]},
+ {ph:"Найти причину",k:"mc",t:"Выбери правильный вариант: «Last year he ___ a surprise quest.»",opts:["get","gets","got"],ok:2},
+ {ph:"Найти причину",k:"bld",t:"Собери предложение: «У нас есть кошка и аксолотль.»",tok:["We","have","a","cat","and","an","axolotl"],extra:["has","two"]},
+ {ph:"Найти причину",k:"mc",t:"Выбери правильный вариант: «There ___ a gift in the book.»",opts:["is","are","am"],ok:0},
+ {ph:"Исправить",k:"bld",t:"Скрытый патч: в книге на страницах 14, 27, 58, 73, 91 и 112 выделена по одной букве. Выложи их из блоков по порядку страниц.",tok:["D","E","P","L","O","Y"],extra:["A","R","T","S"],h:"Проверь порядок страниц."}],
+ loot:"Артефакт лежит в другой книге по грамматике. Это не та, что на столе."},
+{id:"P1-104",t:"Просадка настроения",sym:"mood.level ниже нормы. chill.service отвечает с задержкой, sleepd стабилен, но есть подозрение на дефицит позитива.",msg:"Курочка-1: «Датчики настроения показывают просадку. Нужен срочный апдейт хорошего настроения.»",ach:"SRE вечной медитации",steps:[
+ {ph:"Воспроизвести",k:"chk",t:"Включи Пузыку пузырьки и понаблюдай минуту. Плывёт или сидит?",b:"Пузырьки включены"},
+ {ph:"Найти причину",k:"ping",t:"Проверь, что chill.service жив: нажми кнопку и посмотри на ответ."},
+ {ph:"Исправить",k:"txt",t:"Сочини забавную песенку для поднятия настроения. Минимум 2 строчки, в своём стиле.",min:30},
+ {ph:"Исправить",k:"chk",t:"Включи любимую песню на максимальную громкость. Подпевать обязательно.",b:"Громкость на максимум"},
+ {ph:"Исправить",k:"txt",t:"Придумай новое прозвище для Аси. Старые не принимаются: Зюзик, Асюся, Сиська.",min:3,ban:["зюзик","асюся","сиська"]},
+ {ph:"Тест",k:"chk",t:"Потискай Асю минимум минуту. Процесс sleepd не прерывать резко.",b:"Ася потискана"}],
+ loot:"Артефакт ждёт в шкафу, где лежит бельё Курочки."}
+];
+var REL={n:"Релиз 33.0",d:"Все тикеты закрыты. Осталось выкатить релиз в прод. Для деплоя нужны все собранные артефакты и карта маршрута.",p:"Надень все собранные артефакты: они дают +100 к выносливости, без них деплой не пройдёт. Дальше следуй по карте, а в конце пути предъяви код."};
+// ============================================
+var S={st:{},cnt:{},txt:{},log:[],rel:false,egg:false},KEY="bdayos33c",open=null;
+try{var s0=JSON.parse(localStorage.getItem(KEY));if(s0)S=s0}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function now(){var d=new Date();return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function commit(m){S.log.unshift(now()+" "+m);save()}
+function norm(s){return s.toLowerCase().replace(/[’`]/g,"'").replace(/[.!]+$/,"").trim().replace(/\s+/g," ")}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function byId(id){return T.filter(function(t){return t.id==id})[0]}
+function sd(t,i){return S.st[t.id+":"+i]}
+function tdone(t){return t.steps.every(function(_,i){return sd(t,i)})}
+function sxp(s){return s.k=="txt"?60:40}
+function pts(){var p=S.egg?50:0;T.forEach(function(t){t.steps.forEach(function(s,i){if(sd(t,i))p+=sxp(s)});if(tdone(t))p+=100});if(S.rel)p+=300;return p}
+function total(){var n=0,d=0;T.forEach(function(t){t.steps.forEach(function(_,i){n++;if(sd(t,i))d++})});return[d,n]}
+function toast(m,ti,ms){var e=document.getElementById("toast");clearTimeout(toast.t);e.style.display="none";void e.offsetWidth;e.innerHTML="<b>"+esc(ti||"")+"</b>"+esc(m);e.style.animation="none";void e.offsetWidth;e.style.animation="";e.style.display="block";toast.t=setTimeout(function(){e.style.display="none"},ms||5000)}
+var BL={},POOL={};
+function pool(t,i){var k=t.id+":"+i;if(!POOL[k]){var s=t.steps[i],a=s.tok.concat(s.extra||[]);for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),x=a[j];a[j]=a[r];a[r]=x}POOL[k]=a}return POOL[k]}
+function stepHtml(t,s,i){
+ var k=t.id+":"+i,f=k.replace(":","_"),at=' data-t="'+t.id+'" data-s="'+i+'"',h='<div class="ph">'+s.ph+'</div><p>'+s.t+'</p>',msg='<div class="msg" id="m'+f+'"></div>';
+ if(s.k=="chk")h+='<button class="b" data-a="chk"'+at+'>'+s.b+'</button>';
+ else if(s.k=="cnt")h+='<div class="in"><button class="b" data-a="cnt"'+at+'>+1</button><span class="big">'+(S.cnt[k]||0)+' / '+s.n+'</span></div>';
+ else if(s.k=="txt")h+='<textarea id="f'+f+'" rows="3" placeholder="Пиши здесь">'+esc(S.txt[k]||"")+'</textarea><button class="b" data-a="txt"'+at+'>Сохранить</button>'+msg;
+ else if(s.k=="mc"||s.k=="pick"){s.opts.forEach(function(o,j){h+='<button class="opt" data-a="'+s.k+'" data-o="'+j+'"'+at+'>'+esc(o)+'</button>'});h+=msg}
+ else if(s.k=="ping")h+='<div class="term" id="pt">$ chill.service --status<br>Ожидание команды...</div><button class="b" data-a="ping"'+at+'>ping puzyk</button>';
+ else if(s.k=="bld"){var P=pool(t,i),ch=BL[k]||[];h+='<div class="bl">';
+  ch.forEach(function(j){h+='<button class="tile on" data-a="bun" data-i="'+j+'"'+at+'>'+esc(P[j])+'</button>'});
+  h+='</div><div class="bl pool">';
+  P.forEach(function(w,j){if(ch.indexOf(j)<0)h+='<button class="tile" data-a="bad" data-i="'+j+'"'+at+'>'+esc(w)+'</button>'});
+  h+='</div><button class="b" data-a="bck"'+at+'>Проверить</button>'+msg}
+ return h}
+function ping(t,i){
+ if(ping.b)return;ping.b=1;
+ var pt=document.getElementById("pt");if(pt)pt.innerHTML+="<br>$ ping puzyk<br>64 bytes from puzyk: chill=100% time=0ms<br>Статус: плавает на чиле. Сервис жив.";
+ var box=document.getElementById("bub");
+ if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){for(var j=0;j<28;j++){var d=document.createElement("div"),z=10+Math.random()*26;d.className="bub";d.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+Math.random()*1.2+"s;--dx:"+(Math.random()*60-30)+"px";box.appendChild(d)}}
+ setTimeout(function(){box.innerHTML="";ping.b=0;stepDone(t,i)},3300)}
+function render(){
+ document.getElementById("logo").textContent="BDAY-OS "+(S.rel?"33.0":"32.0");
+ var p=pts(),c=total(),n=T.filter(tdone).length;
+ document.getElementById("xp").textContent="Ур. "+(1+Math.floor(p/250))+" | "+p+" XP | тикеты: "+n+"/4";
+ document.getElementById("pb").style.width=(S.rel?100:c[0]/c[1]*90)+"%";
+ var h="";
+ T.forEach(function(t,ti){
+  var lk=ti>0&&!tdone(T[ti-1]),dn=tdone(t),cur=-1,dc=t.steps.filter(function(_,i){return sd(t,i)}).length;
+  t.steps.forEach(function(_,i){if(cur<0&&!sd(t,i))cur=i});
+  h+='<div class="t'+(dn?' done':'')+(lk?' lock':'')+(open==t.id?' open':'')+'"><button class="th" data-id="'+t.id+'" aria-expanded="'+(open==t.id)+'"><span><span class="id">'+t.id+' · шаги '+dc+'/'+t.steps.length+'</span><br><span class="tt">'+t.t+'</span></span><span class="st">'+(dn?"FIXED":lk?"LOCKED":"BUG")+'</span></button><div class="tb">'+(lk?'<p>Откроется после закрытия предыдущего тикета.</p>':'<p class="sym">'+t.sym+'</p><div class="radio">'+t.msg+'</div>');
+  if(!lk)t.steps.forEach(function(s,i){
+   if(sd(t,i))h+='<div class="sd">✓ '+s.t+(s.k=="pick"&&S.txt[t.id+":"+i]?' Выбрано: '+esc(S.txt[t.id+":"+i]):'')+'</div>';
+   else if(i==cur)h+='<div class="sc">'+stepHtml(t,s,i)+'</div>';
+   else h+='<div class="sl">Шаг '+(i+1)+' заблокирован</div>'});
+  if(dn)h+='<div class="loot"><b>Артефакт разблокирован</b>'+t.loot+'</div>';
+  h+='</div></div>'});
+ var all=n==T.length;
+ h+='<div class="t'+(S.rel?' done':'')+(all?'':' lock')+(open=="REL"?' open':'')+'"><button class="th" data-id="REL"><span><span class="id">RELEASE</span><br><span class="tt">'+REL.n+'</span></span><span class="st">'+(S.rel?"DEPLOYED":all?"READY":"LOCKED")+'</span></button><div class="tb">';
+ if(S.rel)h+='<div class="fin"><b>Релиз 33.0 выкачен.</b><p>'+REL.p+'</p><div class="mp"><img class="zoom" src="map.svg" alt="Карта маршрута" onerror="this.parentNode.textContent=\'Положи файл map.svg рядом с index.html\'"></div><p class="m">Нажми на картинку, чтобы открыть на весь экран.</p><div class="qr"><img class="zoom" src="'+PICKUP+'" alt="Код" onerror="this.parentNode.textContent=\'Положи файл '+PICKUP+' рядом с index.html\'"></div><p class="m">С днём рождения! Система обновлена до 33.0, критических багов нет. Курочка-1 гордится.</p><button class="b" id="fwbtn">Запустить салют</button></div>';
+ else if(all)h+='<p>'+REL.d+'</p><button class="b rel" id="deploy">Выкатить релиз</button>';
+ else h+='<p>Закрой все тикеты, чтобы разблокировать релиз.</p>';
+ h+='</div></div>';
+ document.getElementById("list").innerHTML=h;
+ var a=T.filter(tdone).map(function(t){return t.ach});
+ if(S.rel)a.push("Production Deploy");if(S.egg)a.push("Разбудил sleepd");
+ document.getElementById("ach").innerHTML=a.length?a.map(function(x){return"<span>"+x+"</span>"}).join(""):'<span style="color:var(--mute);border-color:var(--line)">Пока пусто</span>';
+ var sk="P1-104:2";
+ document.getElementById("log").innerHTML=(S.log.length?S.log.join("<br>"):"Коммитов пока нет.")+(S.txt[sk]?'<br><br>Хит-сингл настроения:<br>'+esc(S.txt[sk]).replace(/\n/g,"<br>"):"")}
+function finish(t){if(tdone(t)&&!S.st[t.id+"_d"]){S.st[t.id+"_d"]=1;commit("fix("+t.id.toLowerCase()+"): "+t.t.toLowerCase());commit("ach: "+t.ach+" (+100 XP)")}}
+function stepDone(t,i){S.st[t.id+":"+i]=1;commit("step("+t.id.toLowerCase()+"."+(i+1)+"): ok");finish(t);render()}
+document.getElementById("list").addEventListener("click",function(e){
+ var el=e.target.closest("[data-id],[data-a],#deploy,#fwbtn");if(!el)return;
+ if(el.id=="fwbtn"){fireworks();return}
+ if(el.id=="deploy"){S.rel=1;commit("release: v33.0 deployed to prod");commit("ach: Production Deploy (+300 XP)");render();fireworks();return}
+ if(el.dataset.id){open=open==el.dataset.id?null:el.dataset.id;render();return}
+ var t=byId(el.dataset.t),i=+el.dataset.s,s=t.steps[i],k=t.id+":"+i,f=k.replace(":","_"),a=el.dataset.a;
+ if(a=="chk"){stepDone(t,i);return}
+ if(a=="cnt"){S.cnt[k]=(S.cnt[k]||0)+1;save();if(S.cnt[k]>=s.n)stepDone(t,i);else render();return}
+ var m=document.getElementById("m"+f),fe=document.getElementById("f"+f);
+ if(a=="txt"){var v=fe.value;S.txt[k]=v;save();
+  if(v.trim().length<s.min){m.textContent="Слишком коротко: нужно минимум "+s.min+" символов.";return}
+  if(s.ban&&s.ban.indexOf(norm(v))>-1){m.textContent="Это прозвище уже есть в базе. Нужно новое.";return}
+  stepDone(t,i);return}
+ if(a=="bad"){(BL[k]=BL[k]||[]).push(+el.dataset.i);render();return}
+ if(a=="bun"){BL[k].splice(BL[k].indexOf(+el.dataset.i),1);render();return}
+ if(a=="bck"){var P=pool(t,i),w=(BL[k]||[]).map(function(j){return P[j]});if(w.join("|")==s.tok.join("|"))stepDone(t,i);else m.textContent="Не получилось. "+(s.h||"Проверь порядок слов.");return}
+ if(a=="pick"){S.txt[k]=s.opts[+el.dataset.o];save();stepDone(t,i);return}
+ if(a=="mc"){if(+el.dataset.o==s.ok)stepDone(t,i);else m.textContent="Не то. Попробуй ещё раз.";return}
+ if(a=="ping"){ping(t,i);return}});
+function drawCat(o){
+ function eye(cx,op){return op?'<circle cx="'+cx+'" cy="37" r="5.2" fill="#7fc4ff"/><ellipse cx="'+cx+'" cy="37" rx="1.7" ry="4.2" fill="#14181c"/><circle cx="'+(cx+1.6)+'" cy="35" r="1.1" fill="#fff"/>':'<path d="M'+(cx-5)+' 37 q5 4 10 0" stroke="#f3e6cf" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}
+ document.getElementById("cat").innerHTML='<defs><radialGradient id="mk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a2c22"/><stop offset=".62" stop-color="#4a2c22" stop-opacity=".95"/><stop offset="1" stop-color="#4a2c22" stop-opacity="0"/></radialGradient><clipPath id="hd"><ellipse cx="32" cy="38" rx="25" ry="21"/></clipPath></defs><path d="M8 30 L12 4 L28 17Z M56 30 L52 4 L36 17Z" fill="#4a2c22"/><path d="M13 26 L15 12 L23 18Z M51 26 L49 12 L41 18Z" fill="#7a4a3c"/><ellipse cx="32" cy="38" rx="25" ry="21" fill="#f3e6cf" stroke="#4a2c22" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="32" cy="41" rx="24" ry="21" fill="url(#mk)" clip-path="url(#hd)"/>'+eye(24,o>1)+eye(40,o>0)+'<path d="M29 44 l3 3 l3 -3z" fill="#e8a0a0"/><path d="M32 47 v3 M28 51 q4 2 8 0" stroke="#e8a0a0" stroke-width="1.2" fill="none"/><path d="M2 40h14M3 46h13M48 40h14M48 46h13" stroke="#8a7a66" stroke-width="1.3" opacity=".8"/>'}
+drawCat(S.egg?2:0);
+document.getElementById("toast").onclick=function(){this.style.display="none"};
+// Ася: секреты
+var cc=0,cat=document.getElementById("cat");
+cat.addEventListener("click",function(){
+ cat.classList.remove("w");void cat.getBoundingClientRect();cat.classList.add("w");
+ if(S.egg){toast("Ася уже проснулась и больше XP не даст, но её можно потискать.","Ася");return}
+ cc++;
+ if(cc==3)toast("mrrr... процесс sleepd потревожен, но уже уснул обратно.","Ася");
+ if(cc==5)toast("Ася не хочет просыпаться и отворачивается к стенке.","Ася");
+ if(cc==7){drawCat(1);toast("Ася приоткрыла один глаз. Ещё немного, и случится что-то важное.","Один глаз открыт")}
+ if(cc==10){drawCat(2);S.egg=1;commit("secret: sleepd разбужен на 0.3 секунды (+50 XP)");render();document.getElementById("xp").insertAdjacentHTML("beforeend",' <b style="color:var(--ok)">+50 XP!</b>');setTimeout(render,4000);toast("Ася запомнила, но скоро простит: она очень тебя любит. +50 XP","★ Секрет найден: «Разбудил sleepd»",8000)}});
+function fireworks(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cv=document.getElementById("fw"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+ var P=[],t0=Date.now(),last=-999;
+ function burst(){var cx=cv.width*(.1+Math.random()*.8),cy=cv.height*(.1+Math.random()*.4),hue=Math.random()*360;
+  for(var i=0;i<70;i++){var a=Math.PI*2*i/70,s=1.5+Math.random()*3.5;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:hue+Math.random()*40})}}
+ function f(){var n=Date.now()-t0;
+  x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.18)";x.fillRect(0,0,cv.width,cv.height);
+  x.globalCompositeOperation="source-over";
+  if(n<5000&&n-last>500){burst();last=n}
+  P=P.filter(function(q){return q.l>0});
+  P.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.04;q.vx*=.985;q.l-=.012;x.fillStyle="hsla("+q.h+",95%,55%,"+Math.max(q.l,0)+")";x.beginPath();x.arc(q.x,q.y,2.4,0,6.3);x.fill()});
+  if(n<7500)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)}
+ f()}
+document.addEventListener("click",function(e){var im=e.target.closest("img.zoom"),ov=document.getElementById("ov");
+ if(im){document.getElementById("ovi").src=im.src;ov.hidden=false;return}
+ if(e.target.closest("#ov")&&e.target.id!="ovi")ov.hidden=true});
+// ОТЛАДКА: перед подарком удалите кнопку #dbg выше и этот обработчик
+document.getElementById("dbg").onclick=function(){T.forEach(function(t){t.steps.forEach(function(s,i){var k=t.id+":"+i;S.st[k]=1;if(s.k=="txt"&&!S.txt[k])S.txt[k]="тест";if(s.k=="pick"&&!S.txt[k])S.txt[k]=s.opts[0]});S.st[t.id+"_d"]=1});commit("debug: все тикеты закрыты");open="REL";render()};
+var rb=document.getElementById("reset");
+rb.onclick=function(){if(rb.dataset.s){S={st:{},cnt:{},txt:{},log:[],rel:false,egg:false};save();open=null;cc=0;drawCat(0);rb.textContent="Сбросить прогресс";delete rb.dataset.s;render()}else{rb.dataset.s=1;rb.textContent="Точно сбросить? Нажми ещё раз"}};
+render();
+</script>
+</body>
+</html>
