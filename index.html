@@ -62,6 +62,9 @@ h2{font-size:14px;margin:20px 0 8px}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px}
 #ov[hidden]{display:none}#ov img{max-width:100%;max-height:calc(100% - 64px);background:#fff;border-radius:8px;object-fit:contain}
 .mp img,.qr img{cursor:zoom-in;display:block;margin:0 auto}.mp{margin:10px 0 6px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.mp img{width:100%}
+.ic{background:var(--card);color:var(--ink);border:3px solid var(--acc);border-radius:8px;box-shadow:7px 7px 0 var(--acc);max-width:440px;width:100%;padding:18px;animation:tpop2 .4s}
+.ic p{margin:0 0 10px}#intro{position:fixed;inset:0;background:rgba(8,10,12,.92);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#intro[hidden]{display:none}
+.bl2{animation:fi .4s both}@keyframes fi{from{opacity:0;transform:translateX(-6px)}}@keyframes tpop2{from{transform:scale(.94);opacity:0}}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0;margin-top:16px}
 #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,400px);background:var(--card);color:var(--ink);padding:20px 22px;border:3px solid var(--acc);border-radius:8px;font-size:16px;line-height:1.5;text-align:center;z-index:80;display:none;cursor:pointer;box-shadow:7px 7px 0 var(--acc);animation:tpop .35s cubic-bezier(.2,1.4,.4,1)}
 #toast b{display:table;margin:0 auto 10px;font:700 13px ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--acc);border:2px solid var(--acc);padding:2px 8px;border-radius:4px;transform:rotate(-2deg)}
@@ -80,17 +83,23 @@ h2{font-size:14px;margin:20px 0 8px}
 <div id="list"></div>
 <h2>Достижения</h2><div class="ach" id="ach"></div>
 <h2>git log</h2><div id="log"></div>
-<button class="link" id="reset">Сбросить прогресс</button><br><button class="link" id="dbg">[отладка] Пройти все шаги до релиза</button>
+<button class="link" id="reset">Сбросить прогресс</button>
 </main>
 <div id="bub" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden"></div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="ih" hidden><div class="ic">
+<h2 id="ih" style="font-size:18px;margin:0 0 10px">Система приветствует тебя, Главный разработчик.</h2>
+<p>Сегодня система должна обновиться до версии 33.0.0. Обычно релиз происходит автоматически, но в этот раз что-то пошло не так, и без твоего участия он не выкатится.</p>
+<p>Курочка-1 уже изучила логи: нужно закрыть 4 тикета по порядку. Торопиться некуда. Прогресс сохраняется, так что можно отвлекаться на кофе.</p>
+<div class="term"><div class="bl2" style="animation-delay:.3s">$ boot bday-os --version 32.0.0</div><div class="bl2" style="animation-delay:.8s">[ OK ] ядро загружено</div><div class="bl2" style="animation-delay:1.3s">[WARN] дом остывает</div><div class="bl2" style="animation-delay:1.8s">[WARN] склады пусты</div><div class="bl2" style="animation-delay:2.3s">[WARN] настроение ниже нормы</div><div class="bl2" style="animation-delay:2.8s">[FAIL] релиз 33.0.0 заблокирован</div></div>
+<button class="b rel" id="introgo">Начать обновление</button></div></div>
 <div id="ov" hidden><img id="ovi" alt=""><button class="b" id="ovx">Закрыть</button></div>
 <div id="toast" role="status"></div>
 <canvas id="fw" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:50"></canvas>
 <script>
 // ===== НАСТРОЙКИ: места, ответы, тексты =====
-var PICKUP="pickup.png"; // картинка штрих-кода или QR с ПВЗ, положите рядом с index.html
+var PICKUP="pickup.jpg"; // картинка с кодом, лежит рядом с index.html
 var T=[
-{id:"P0-101",t:"Холодный старт ядра",sym:"temp_core падает по ночам. feet.service нестабилен при подъёме с кровати.",msg:"Курочка-1: «Мейнтейнер, дом остывает, пол холодный. Приступай, я на связи.»",ach:"Hot Reload",steps:[
+{id:"P0-101",t:"Холодный старт ядра",sym:"temp_core падает по ночам. feet.service нестабилен при подъёме с кровати.",msg:"Курочка-1: «Дом остывает, пол холодный. Приступай, я на связи.»",ach:"Hot Reload",steps:[
  {ph:"Воспроизвести",k:"chk",t:"Встань босиком на пол и убедись, что баг воспроизводится: холодно.",b:"Воспроизведён"},
  {ph:"Найти причину",k:"chk",t:"Причина найдена: reactor.service не запущен. Растопи печь.",b:"Печь горит"},
  {ph:"Подготовка",k:"chk",t:"Пока ядро греется, сделай зарядку минимум 3 минуты: разогрей мышцы перед нагрузкой.",b:"Зарядка сделана"},
@@ -99,11 +108,10 @@ var T=[
  loot:"Артефакт ждёт в коробке Аси. Ася в курсе, но не отдаст добровольно."},
 {id:"P0-102",t:"Нулевой остаток ресурсов",sym:"food.stock = 0, woodshed.stock = 0. Система живёт на аварийных остатках, организм и ядро скоро остынут.",msg:"Курочка-1: «Склад пуст по всем позициям: и еда, и дрова. Сначала заправь себя, потом пополняй склад.»",ach:"Full Stack",steps:[
  {ph:"Воспроизвести",k:"chk",t:"Загляни в холодильник и оцени остаток еды.",b:"Остаток проверен"},
- {ph:"Найти причину",k:"pick",t:"Составь план заправки организма: что будет на завтрак?",opts:["Яичница","Бутерброды","Каша","Блины"]},
+ {ph:"Найти причину",k:"pick",t:"Составь план заправки организма: что будет на завтрак?",opts:["Яичница","Сырники","Каша","Блины"]},
  {ph:"Исправить",k:"chk",t:"Скушай завтрак полностью, без отладки на ходу.",b:"Завтрак съеден"},
  {ph:"Воспроизвести",k:"chk",t:"Зайди в дровницу и оцени остаток топлива.",b:"Остаток проверен"},
  {ph:"Исправить",k:"chk",t:"Принеси охапку дров в дом.",b:"Дрова в доме"},
- {ph:"Исправить",k:"chk",t:"Наколи ещё минимум 5 поленьев про запас.",b:"Поленья наколоты"},
  {ph:"Нагрузочный тест",k:"cnt",t:"Проверка выносливости после рубки: 10 отжиманий. Жми +1 после каждого.",n:10},
  {ph:"Тест",k:"mc",t:"Закоммить результат: какая команда git сохраняет изменения?",opts:["git commit","git clone","git rm -rf"],ok:0}],
  loot:"Артефакт лежит рядом с погребом, в баках."},
@@ -116,14 +124,15 @@ var T=[
  {ph:"Найти причину",k:"bld",t:"Собери предложение: «У нас есть кошка и аксолотль.»",tok:["We","have","a","cat","and","an","axolotl"],extra:["has","two"]},
  {ph:"Найти причину",k:"mc",t:"Выбери правильный вариант: «There ___ a gift in the book.»",opts:["is","are","am"],ok:0},
  {ph:"Исправить",k:"bld",t:"Скрытый патч: в книге на страницах 14, 27, 58, 73, 91 и 112 выделена по одной букве. Выложи их из блоков по порядку страниц.",tok:["D","E","P","L","O","Y"],extra:["A","R","T","S"],h:"Проверь порядок страниц."}],
- loot:"Артефакт лежит в другой книге по грамматике. Это не та, что на столе."},
+ loot:"Артефакт ждёт в верхнем ящике стола с зеркалом."},
 {id:"P1-104",t:"Просадка настроения",sym:"mood.level ниже нормы. chill.service отвечает с задержкой, sleepd стабилен, но есть подозрение на дефицит позитива.",msg:"Курочка-1: «Датчики настроения показывают просадку. Нужен срочный апдейт хорошего настроения.»",ach:"SRE вечной медитации",steps:[
  {ph:"Воспроизвести",k:"chk",t:"Включи Пузыку пузырьки и понаблюдай минуту. Плывёт или сидит?",b:"Пузырьки включены"},
  {ph:"Найти причину",k:"ping",t:"Проверь, что chill.service жив: нажми кнопку и посмотри на ответ."},
  {ph:"Исправить",k:"txt",t:"Сочини забавную песенку для поднятия настроения. Минимум 2 строчки, в своём стиле.",min:30},
  {ph:"Исправить",k:"chk",t:"Включи любимую песню на максимальную громкость. Подпевать обязательно.",b:"Громкость на максимум"},
  {ph:"Исправить",k:"txt",t:"Придумай новое прозвище для Аси. Старые не принимаются: Зюзик, Асюся, Сиська.",min:3,ban:["зюзик","асюся","сиська"]},
- {ph:"Тест",k:"chk",t:"Потискай Асю минимум минуту. Процесс sleepd не прерывать резко.",b:"Ася потискана"}],
+ {ph:"Исправить",k:"chk",t:"Потискай Асю минимум минуту. Процесс sleepd не прерывать резко.",b:"Ася потискана"},
+ {ph:"Тест",k:"chk",t:"Контрольный снимок: сделай общую фотографию со всеми жителями системы. В кадре должны быть все: Курочка, Ася и Пузык.",b:"Фото сделано"}],
  loot:"Артефакт ждёт в шкафу, где лежит бельё Курочки."}
 ];
 var REL={n:"Релиз 33.0",d:"Все тикеты закрыты. Осталось выкатить релиз в прод. Для деплоя нужны все собранные артефакты и карта маршрута.",p:"Надень все собранные артефакты: они дают +100 к выносливости, без них деплой не пройдёт. Дальше следуй по карте, а в конце пути предъяви код."};
@@ -244,10 +253,11 @@ function fireworks(){
 document.addEventListener("click",function(e){var im=e.target.closest("img.zoom"),ov=document.getElementById("ov");
  if(im){document.getElementById("ovi").src=im.src;ov.hidden=false;return}
  if(e.target.closest("#ov")&&e.target.id!="ovi")ov.hidden=true});
-// ОТЛАДКА: перед подарком удалите кнопку #dbg выше и этот обработчик
-document.getElementById("dbg").onclick=function(){T.forEach(function(t){t.steps.forEach(function(s,i){var k=t.id+":"+i;S.st[k]=1;if(s.k=="txt"&&!S.txt[k])S.txt[k]="тест";if(s.k=="pick"&&!S.txt[k])S.txt[k]=s.opts[0]});S.st[t.id+"_d"]=1});commit("debug: все тикеты закрыты");open="REL";render()};
+function showIntro(){document.getElementById("intro").hidden=false}
+document.getElementById("introgo").onclick=function(){S.intro=1;save();document.getElementById("intro").hidden=true};
 var rb=document.getElementById("reset");
-rb.onclick=function(){if(rb.dataset.s){S={st:{},cnt:{},txt:{},log:[],rel:false,egg:false};save();open=null;cc=0;drawCat(0);rb.textContent="Сбросить прогресс";delete rb.dataset.s;render()}else{rb.dataset.s=1;rb.textContent="Точно сбросить? Нажми ещё раз"}};
+rb.onclick=function(){if(rb.dataset.s){S={st:{},cnt:{},txt:{},log:[],rel:false,egg:false};save();open=null;cc=0;drawCat(0);rb.textContent="Сбросить прогресс";delete rb.dataset.s;render();showIntro()}else{rb.dataset.s=1;rb.textContent="Точно сбросить? Нажми ещё раз"}};
+if(!S.intro)showIntro();
 render();
 </script>
 </body>
